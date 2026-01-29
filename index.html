@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaik Nazeer - AI & Machine Learning Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+/* 
+╔════════════════════════════════════════════════════════════════╗
+║                   CSS VARIABLES - EDIT THEME HERE               ║
+╚════════════════════════════════════════════════════════════════╝
+Change these values to customize colors, fonts, and spacing
+*/
+:root {
+    /* Colors - Change these to customize your theme */
+    --primary-bg: #0a0a0a;
+    --secondary-bg: #1a1a1a;
+    --accent: #00ffff;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
+    --border-color: #333333;
+    
+    /* Fonts */
+    --font-main: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    
+    /* Spacing */
+    --section-padding: 100px;
+    --container-max: 1200px;
+    --border-radius: 12px;
+    
+    /* Animations */
+    --transition-speed: 0.3s;
+}
+
+/* ═══════════════════════════════════════════
+   GLOBAL STYLES
+   ═══════════════════════════════════════════ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: var(--section-padding) 20px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    text-align: center;
+    color: var(--accent);
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--accent);
+    margin: 1rem auto;
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION BAR
+   ═══════════════════════════════════════════ */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 1rem 0;
+    transition: all var(--transition-speed);
+}
+
+nav.scrolled {
+    box-shadow: 0 2px 20px rgba(0, 255, 255, 0.1);
+}
+
+nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color var(--transition-speed);
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--accent);
+    transition: all var(--transition-speed);
+}
+
+/* ═══════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════ */
+#hero {
+    
+    background-image: url(bg.png);
+    position:relative;
+    background-size: 100%;
+}
+
+
+
+.hero-content {
+    text-align: center;
+    color:#333333;
+
+    
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    animation: fadeInUp 1s ease;
+}
+
+.hero-content .tagline {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    animation: fadeInUp 1s ease 0.2s both;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    animation: fadeInUp 1s ease 0.4s both;
+}
+
+.btn {
+    padding: 1rem 2rem;
+    border: 2px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all var(--transition-speed);
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: var(--accent);
+    color: var(--primary-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--primary-bg);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ═══════════════════════════════════════════
+   ABOUT SECTION
+   ═══════════════════════════════════════════ */
+#about {
+    background: var(--secondary-bg);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.profile-img {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+    object-fit: cover;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+.about-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.about-text p {
+    margin-bottom: 1rem;
+}
+
+/* ═══════════════════════════════════════════
+   SKILLS SECTION
+   ═══════════════════════════════════════════ */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2rem;
+}
+
+.skill-card {
+    background: var(--secondary-bg);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    border: 2px solid var(--border-color);
+    transition: all var(--transition-speed);
+}
+
+.skill-card:hover {
+    transform: translateY(-5px) scale(1.05);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+}
+
+.skill-card i {
+    font-size: 3rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.skill-name {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* ═══════════════════════════════════════════
+   PROJECTS SECTION
+   ═══════════════════════════════════════════ */
+#projects {
+    background: var(--secondary-bg);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background: var(--primary-bg);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    border: 2px solid var(--border-color);
+    transition: all var(--transition-speed);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+    box-shadow: 0 15px 40px rgba(0, 255, 255, 0.3);
+}
+
+.project-img {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, var(--secondary-bg), var(--border-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 3rem;
+}
+
+.project-content {
+    padding: 1.5rem;
+}
+
+.project-content h3 {
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+}
+
+.project-content p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.tag {
+    background: var(--secondary-bg);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+}
+
+/* ═══════════════════════════════════════════
+   CONTACT SECTION
+   ═══════════════════════════════════════════ */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 1rem;
+    background: var(--secondary-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    transition: border-color var(--transition-speed);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.contact-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--accent);
+    color: var(--primary-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.social-links a {
+    width: 50px;
+    height: 50px;
+    background: var(--secondary-bg);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    text-decoration: none;
+    transition: all var(--transition-speed);
+}
+
+.social-links a:hover {
+    background: var(--accent);
+    color: var(--primary-bg);
+    transform: translateY(-5px);
+}
+
+.success-message {
+    display: none;
+    background: rgba(0, 255, 255, 0.1);
+    border: 2px solid var(--accent);
+    padding: 1rem;
+    border-radius: 8px;
+    color: var(--accent);
+    text-align: center;
+    animation: fadeInUp 0.5s ease;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+footer {
+    background: var(--primary-bg);
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+/* ═══════════════════════════════════════════
+   BACK TO TOP BUTTON
+   ═══════════════════════════════════════════ */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--accent);
+    color: var(--primary-bg);
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-speed);
+    z-index: 999;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.5);
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL ANIMATIONS
+   ═══════════════════════════════════════════ */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE DESIGN - MOBILE
+   ═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+    
+    .nav-links {
+        position: fixed;
+        right: -100%;
+        top: 70px;
+        flex-direction: column;
+        background: var(--secondary-bg);
+        width: 100%;
+        text-align: center;
+        transition: right 0.3s;
+        padding: 2rem 0;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    
+    .nav-links.active {
+        right: 0;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-content .tagline {
+        font-size: 1.2rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+    }
+    
+    .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .profile-img {
+        margin: 0 auto;
+    }
+    
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+    }
+    
+    section {
+        padding: 60px 20px;
+    }
+    
+    h2 {
+        font-size: 2rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+<!--
+╔════════════════════════════════════════════════════════════════╗
+║                   HOW TO EDIT THIS PORTFOLIO                    ║
+╚════════════════════════════════════════════════════════════════╝
+
+STEP 1: Change Personal Information
+  → Scroll down to the JavaScript section (portfolioConfig object)
+  → Edit name, tagline, aboutText, email, etc.
+
+STEP 2: Add/Remove Skills
+  → In portfolioConfig.skills array, add or remove items
+  → Example: skills: ["Python", "JavaScript", "Your New Skill"]
+
+STEP 3: Add Your Projects
+  → In portfolioConfig.projects array, copy a project object
+  → Change title, description, tags, image path
+  → To add images: Place image in same folder and use filename
+  → To add videos: Replace image with <video> tag in HTML
+
+STEP 4: Update Contact Info
+  → In portfolioConfig.contact, add your real email and social links
+
+STEP 5: Change Colors/Theme
+  → Edit CSS variables in :root at the top of <style>
+  → Change --accent color for different theme
+
+STEP 6: Add Profile Picture
+  → Replace "https://via.placeholder.com/250" in the About section
+  → Use your own image: "your-photo.jpg"
+-->
+
+    <!-- ═══════════════════════════════════════════
+         NAVIGATION
+         ═══════════════════════════════════════════ -->
+    <nav id="navbar">
+        <div class="container">
+            <div class="logo">SN</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════
+         HERO SECTION
+         TO EDIT: Change text in portfolioConfig
+         ═══════════════════════════════════════════ -->
+    <section id="hero">
+        <div class="container hero-content">
+            <h1 id="heroName">Shaik Nazeer</h1>
+            <p class="tagline" id="heroTagline" style="color:#333333;">Turning Ideas into Intelligent Systems</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View My Projects</a>
+                <a href="#contact" class="btn">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         ABOUT SECTION
+         TO EDIT: Modify portfolioConfig.aboutText
+         TO ADD IMAGE: Replace placeholder URL
+         ═══════════════════════════════════════════ -->
+    <section id="about">
+        <div class="container">
+            <h2 class="fade-in">About Me</h2>
+            <div class="about-content fade-in">
+                <img src="profile.jpg" alt="Profile Picture" class="profile-img">
+                <div class="about-text">
+                    <p id="aboutText">
+                        I'm a B.Tech CSE student specializing in AI from Uttaranchal University. 
+                        My passion lies in AI, Deep Learning, and Computer Vision, where I focus on 
+                        building intelligent systems that solve real-world problems.
+                    </p>
+                    <p>
+                        Through continuous learning and hands-on projects, I strive to push the 
+                        boundaries of what's possible with artificial intelligence and create 
+                        innovative solutions that make a difference.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SKILLS SECTION
+         TO EDIT: Modify portfolioConfig.skills array
+         ═══════════════════════════════════════════ -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="fade-in">Skills & Technologies</h2>
+            <div class="skills-grid fade-in" id="skillsGrid">
+                <!-- Skills will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PROJECTS SECTION
+         TO EDIT: Add projects in portfolioConfig.projects
+         TO ADD IMAGES: Replace image property with your file
+         ═══════════════════════════════════════════ -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="fade-in">Featured Projects</h2>
+            <div class="projects-grid fade-in" id="projectsGrid">
+                <!-- Projects will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CONTACT SECTION
+         TO EDIT: Update portfolioConfig.contact
+         ═══════════════════════════════════════════ -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="fade-in">Get In Touch</h2>
+            <div class="contact-wrapper fade-in">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <div class="success-message" id="successMessage">
+                        ✓ Message sent successfully! I'll get back to you soon.
+                    </div>
+                </form>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <h3>Email</h3>
+                            <p id="contactEmail">your.email@example.com</p>
+                        </div>
+                    </div>
+                    <div class="social-links" id="socialLinks">
+                        <!-- Social links will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+         ═══════════════════════════════════════════ -->
+    <footer>
+        <p>© 2025 Shaik Nazeer — Built with AI and Code.</p>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <script>
+// ════════════════════════════════════════════════════════════════
+//     EDIT THIS SECTION TO CUSTOMIZE YOUR PORTFOLIO
+// ════════════════════════════════════════════════════════════════
+
+const portfolioConfig = {
+    // ► Personal Information
+    name: "Shaik Nazeer",
+    tagline: "Turning Ideas into Intelligent Systems",
+    aboutText: `I'm a B.Tech CSE student specializing in AI from Uttaranchal University. 
+    My passion lies in AI, Deep Learning, and Computer Vision, where I focus on 
+    building intelligent systems that solve real-world problems.`,
+    
+    // ► Skills - Add or remove as needed
+    skills: [
+        "Python", "C++", "PyTorch","Machine Learning","Deep Leaarning",
+        "Scikit-learn", "OpenCV","Data Science", 
+        
+    ],
+    
+    // ► Projects - Add your projects here
+    // TO ADD MORE: Copy a project object and modify it
+    projects: [
+        {
+            title: "AI Project 1",
+            description: "Description of your amazing AI project. Add details about what it does and the technologies used.",
+            tags: ["Python", "TensorFlow", "OpenCV"],
+            image: "", // Add your image path here
+            demoLink: "#",
+            githubLink: "#"
+        },
+        {
+            title: "ML Project 2",
+            description: "Another innovative machine learning project showcasing your skills in data analysis and model building.",
+            tags: ["PyTorch", "Python", "Scikit-learn"],
+            image: "",
+            demoLink: "#",
+            githubLink: "#"
+        },
+        {
+            title: "Web App 3",
+            description: "A full-stack web application demonstrating your ability to build complete solutions from backend to frontend.",
+            tags: ["Flask", "Node.js", "Streamlit"],
+            image: "",
+            demoLink: "#",
+            githubLink: "#"
+        },
+        {
+            title: "Computer Vision 4",
+            description: "An advanced computer vision project utilizing deep learning for image recognition and processing.",
+            tags: ["OpenCV", "TensorFlow", "Python"],
+            image: "",
+            demoLink: "#",
+            githubLink: "#"
+        },
+        {
+            title: "Deep Learning 5",
+            description: "A sophisticated deep learning model solving complex problems with state-of-the-art neural networks.",
+            tags: ["PyTorch", "Python", "TensorFlow"],
+            image: "",
+            demoLink: "#",
+            githubLink: "#"
+        },
+        {
+            title: "Data Science 6",
+            description: "A comprehensive data science project involving data analysis, visualization, and predictive modeling.",
+            tags: ["Python", "Scikit-learn", "Streamlit"],
+            image: "",
+            demoLink: "#",
+            githubLink: "#"
+        }
+    ],
+    
+    // ► Contact Information
+    contact: {
+        email: "your.email@example.com",
+        github: "https://github.com/yourusername",
+        linkedin: "https://linkedin.com/in/yourusername"
+    }
+};
+
+// ════════════════════════════════════════════════════════════════
+//     JAVASCRIPT FUNCTIONALITY - Advanced users can edit below
+// ════════════════════════════════════════════════════════════════
+
+// Initialize portfolio on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadPortfolioContent();
+    initializeAnimations();
+    initializeNavigation();
+    initializeContactForm();
+    initializeBackToTop();
+});
+
+// Load all dynamic content
+function loadPortfolioContent() {
+    // Load hero content
+    document.getElementById('heroName').textContent = portfolioConfig.name;
+    document.getElementById('heroTagline').textContent = portfolioConfig.tagline;
+    
+    // Load about text
+    document.getElementById('aboutText').textContent = portfolioConfig.aboutText;
+    
+    // Load skills
+    renderSkills();
+    
+    // Load projects
+    renderProjects();
+    
+    // Load contact info
+    document.getElementById('contactEmail').textContent = portfolioConfig.contact.email;
+    renderSocialLinks();
+}
+
+// ► Render Skills Section
+function renderSkills() {
+    const skillsGrid = document.getElementById('skillsGrid');
+    skillsGrid.innerHTML = portfolioConfig.skills.map(skill => `
+        <div class="skill-card">
+            <div class="skill-name">${skill}</div>
+        </div>
+    `).join('');
+}
+
+// ► Render Projects Section
+function renderProjects() {
+    const projectsGrid = document.getElementById('projectsGrid');
+    projectsGrid.innerHTML = portfolioConfig.projects.map(project => `
+        <div class="project-card">
+            <div class="project-img">
+                ${project.image ? `<img src="${project.image}" alt="${project.title}" style="width:100%;height:100%;object-fit:cover;">` : '🚀'}
+            </div>
+            <div class="project-content">
+                <h3>${project.title}</h3>
+                <p>${project.description}</p>
+                <div class="project-tags">
+                    ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                </div>
+                <a href="${project.demoLink}" class="btn">Learn More</a>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ► Render Social Links
+function renderSocialLinks() {
+    const socialLinks = document.getElementById('socialLinks');
+    socialLinks.innerHTML = `
+        <a href="${portfolioConfig.contact.github}" target="_blank" title="GitHub">
+            <span style="font-size: 1.5rem;">💻</span>
+        </a>
+        <a href="${portfolioConfig.contact.linkedin}" target="_blank" title="LinkedIn">
+            <span style="font-size: 1.5rem;">👔</span>
+        </a>
+        <a href="mailto:${portfolioConfig.contact.email}" title="Email">
+            <span style="font-size: 1.5rem;">📧</span>
+        </a>
+    `;
+}
+
+// ► Scroll Animations
+function initializeAnimations() {
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+    
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+    
+    // Observe all fade-in elements
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+}
+
+// ► Navigation Functionality
+function initializeNavigation() {
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    const navbar = document.getElementById('navbar');
+    
+    // Hamburger menu toggle
+    hamburger.addEventListener('click', function() {
+        navLinks.classList.toggle('active');
+    });
+    
+    // Close menu when clicking on a link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', function() {
+            navLinks.classList.remove('active');
+        });
+    });
+    
+    // Add scrolled class to navbar on scroll
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+}
+
+// ► Contact Form Handler
+function initializeContactForm() {
+    const form = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
+    
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            subject: document.getElementById('subject').value,
+            message: document.getElementById('message').value
+        };
+        
+        // Validate form
+        if (validateForm(formData)) {
+            // Show success message
+            successMessage.style.display = 'block';
+            
+            // Log form data (you can replace this with actual form submission)
+            console.log('Form submitted:', formData);
+            
+            // Reset form
+            form.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(function() {
+                successMessage.style.display = 'none';
+            }, 5000);
+        }
+    });
+}
+
+// ► Form Validation
+function validateForm(data) {
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
+    if (!data.name.trim()) {
+        alert('Please enter your name');
+        return false;
+    }
+    
+    if (!emailRegex.test(data.email)) {
+        alert('Please enter a valid email address');
+        return false;
+    }
+    
+    if (!data.subject.trim()) {
+        alert('Please enter a subject');
+        return false;
+    }
+    
+    if (!data.message.trim()) {
+        alert('Please enter a message');
+        return false;
+    }
+    
+    return true;
+}
+
+// ► Back to Top Button
+function initializeBackToTop() {
+    const backToTopBtn = document.getElementById('backToTop');
+    
+    // Show/hide button on scroll
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.add('visible');
+        } else {
+            backToTopBtn.classList.remove('visible');
+        }
+    });
+    
+    // Scroll to top on click
+    backToTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+}
+
+// ════════════════════════════════════════════════════════════════
+//     HELPFUL TIPS FOR CUSTOMIZATION
+// ════════════════════════════════════════════════════════════════
+
+/*
+✓ TO ADD A NEW PROJECT:
+  1. Go to portfolioConfig.projects array above
+  2. Copy one of the existing project objects
+  3. Paste it at the end and modify the details
+  
+  Example:
+  {
+      title: "My New Project",
+      description: "What this project does...",
+      tags: ["Python", "AI"],
+      image: "my-project-image.jpg",  // Place image in same folder
+      demoLink: "https://demo-link.com",
+      githubLink: "https://github.com/username/repo"
+  }
+
+✓ TO CHANGE COLORS:
+  1. Scroll to the top of the <style> section
+  2. Find the :root section with CSS variables
+  3. Change the color values (use hex codes like #00ffff)
+  
+  Example theme colors:
+  - Blue theme: --accent: #3b82f6
+  - Purple theme: --accent: #a855f7
+  - Green theme: --accent: #10b981
+
+✓ TO ADD YOUR PHOTO:
+  1. Place your photo in the same folder as this HTML file
+  2. Find the <img> tag in the About section
+  3. Replace src="https://via.placeholder.com/250" with src="your-photo.jpg"
+
+✓ TO ADD PROJECT IMAGES:
+  1. Create a folder called "images" in the same location
+  2. Place your project images there
+  3. In portfolioConfig.projects, set image: "images/project1.jpg"
+
+✓ TO ADD PROJECT VIDEOS:
+  1. For local videos: image: "videos/demo.mp4"
+  2. Replace the project-img div with:
+     <video controls style="width:100%;height:200px;">
+         <source src="videos/demo.mp4" type="video/mp4">
+     </video>
+  3. For YouTube: Use an iframe:
+     <iframe width="100%" height="200" 
+             src="https://www.youtube.com/embed/VIDEO_ID">
+     </iframe>
+
+✓ TO CHANGE FONT:
+  1. Visit Google Fonts: https://fonts.google.com
+  2. Select a font and copy the <link> code
+  3. Paste it in the <head> section
+  4. Change --font-main in CSS variables to your new font name
+
+✓ TO DISABLE ANIMATIONS:
+  1. Find the CSS section with @keyframes
+  2. Comment out or remove animation properties
+  3. Or set --transition-speed: 0s in CSS variables
+
+✓ COMMON ISSUES & FIXES:
+  - Image not showing? Check the file path and spelling
+  - Colors not changing? Make sure to use # before hex codes
+  - Form not working? Check browser console (F12) for errors
+  - Mobile menu stuck? Try refreshing the page
+
+✓ TESTING YOUR CHANGES:
+  1. Save the file after making changes
+  2. Refresh your browser (Ctrl+F5 or Cmd+Shift+R)
+  3. Test on mobile by resizing browser window
+  4. Use browser DevTools (F12) to debug issues
+
+✓ BEFORE YOU PUBLISH:
+  [ ] Replace placeholder email and social links
+  [ ] Add your actual profile photo
+  [ ] Fill in real project details
+  [ ] Add project images/videos
+  [ ] Test all links
+  [ ] Test on mobile devices
+  [ ] Check spelling and grammar
+*/
+
+console.log('✓ Portfolio loaded successfully!');
+console.log('→ Edit portfolioConfig object to customize your portfolio');
+console.log('→ Scroll to top of file for detailed editing instructions');
+    </script>
+</body>
+</html>
